@@ -1,0 +1,9 @@
+{
+  "apiKey": "placeholder-key",
+  "authDomain": "placeholder-domain",
+  "projectId": "placeholder-project",
+  "storageBucket": "placeholder-bucket",
+  "messagingSenderId": "placeholder-sender",
+  "appId": "placeholder-app",
+  "firestoreDatabaseId": "(default)"
+}
