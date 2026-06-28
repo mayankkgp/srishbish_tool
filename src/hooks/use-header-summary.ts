@@ -37,7 +37,9 @@ export function useHeaderSummary(eventDetails: Partial<EventDetails>) {
         if (eventDetails.eventDate) {
             try {
               dateDisplay = format(new Date(eventDetails.eventDate), 'dd MMM yyyy');
-            } catch(e) { /* ignore invalid date */ }
+            } catch(e) {
+              console.error('Failed to format event date in useHeaderSummary', e);
+            }
         }
 
         if (!eventDetails.eventType) {

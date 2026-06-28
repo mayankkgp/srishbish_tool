@@ -16,18 +16,18 @@ export function initializeFirebase() {
     db = initializeFirestore(app, {
       ignoreUndefinedProperties: true,
       experimentalForceLongPolling: true,
-    });
+    }, firebaseConfig.firestoreDatabaseId);
     auth = getAuth(app);
   } else {
     app = getApp();
     // We try to use the existing db if it was already initialized with settings
     try {
-      db = getFirestore(app);
+      db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
     } catch (e) {
       db = initializeFirestore(app, {
         ignoreUndefinedProperties: true,
         experimentalForceLongPolling: true,
-      });
+      }, firebaseConfig.firestoreDatabaseId);
     }
     auth = getAuth(app);
   }

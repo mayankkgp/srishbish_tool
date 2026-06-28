@@ -50,7 +50,9 @@ export default function ActiveOrderListPage() {
           localStorage.setItem('srishbish_active_v1', JSON.stringify(parsed));
           setActiveOrders(prev => prev.filter(o => o.orderId !== id));
         }
-      } catch (e) {}
+      } catch (e) {
+        console.error('Failed to delete active order', e);
+      }
     }
   };
 
@@ -67,6 +69,7 @@ export default function ActiveOrderListPage() {
     try {
       return format(new Date(dateValue), 'dd MMM yyyy');
     } catch (e) {
+      console.error('Failed to format date', e);
       return '-';
     }
   };

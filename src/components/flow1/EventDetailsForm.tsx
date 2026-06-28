@@ -199,7 +199,9 @@ export function EventDetailsForm({ activeOrder, onUpdate, hideFooters = false }:
         try {
           const parsed = parseISO(d[field]);
           if (isValidDate(parsed)) d[field] = parsed;
-        } catch (e) {}
+        } catch (e) {
+          console.error('Failed to parse date field', field, e);
+        }
       }
     });
     return d as EventDetails;

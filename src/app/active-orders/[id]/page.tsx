@@ -175,6 +175,7 @@ export default function ActiveOrderCommandCenter() {
                 }
             }
         } catch (e: any) {
+            console.error('Storage sync row error:', e);
             const isQuotaError = e.name === 'QuotaExceededError' || e.code === 22;
             toast({ 
                 variant: "destructive", 

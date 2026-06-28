@@ -120,7 +120,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       existing[data.orderId] = { ...data, lastSavedAt: new Date().toISOString() };
       localStorage.setItem(key, JSON.stringify(existing));
     } catch (e) {
-      console.warn('LocalStorage Save Failed', e);
+      console.error('LocalStorage Save Failed', e);
     }
   }, []);
 
@@ -161,7 +161,9 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const existingDrafts = JSON.parse(localStorage.getItem(LS_DRAFTS_KEY) || '{}');
       delete existingDrafts[order.orderId];
       localStorage.setItem(LS_DRAFTS_KEY, JSON.stringify(existingDrafts));
-    } catch (e) {}
+    } catch (e) {
+      console.error('Failed to clear active draft from drafts storage', e);
+    }
 
     resetOrder();
     return true;

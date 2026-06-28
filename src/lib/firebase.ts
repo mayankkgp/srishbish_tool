@@ -4,6 +4,7 @@
  * This file is maintained only for legacy imports during transition.
  */
 import { initializeFirebase } from '@/firebase';
+import firebaseConfig from '../../firebase-applet-config.json';
 
 const { db } = initializeFirebase();
-export { db };
+export { db, firebaseConfig };

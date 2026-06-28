@@ -52,7 +52,9 @@ export default function DraftsPage() {
           localStorage.setItem('srishbish_drafts_v1', JSON.stringify(parsed));
           setDrafts(prev => prev.filter(d => d.orderId !== id));
         }
-      } catch (e) {}
+      } catch (e) {
+        console.error('Failed to delete draft', e);
+      }
     }
   };
 
@@ -69,6 +71,7 @@ export default function DraftsPage() {
     try {
       return format(new Date(dateValue), 'dd MMM yyyy');
     } catch (e) {
+      console.error('Failed to format date', e);
       return '-';
     }
   };
